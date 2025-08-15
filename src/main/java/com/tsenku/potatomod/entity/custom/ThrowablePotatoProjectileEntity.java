@@ -14,7 +14,8 @@ import net.minecraft.util.math.Direction;
 import net.minecraft.world.World;
 
 public class ThrowablePotatoProjectileEntity extends PersistentProjectileEntity {
-    private float rotation;
+    @SuppressWarnings("FieldMayBeFinal")
+    float rotation = 0;
     public Vector2f groundedOffset;
 
     public ThrowablePotatoProjectileEntity(EntityType<? extends PersistentProjectileEntity> entityType, World world) {
@@ -22,7 +23,13 @@ public class ThrowablePotatoProjectileEntity extends PersistentProjectileEntity 
     }
 
     public ThrowablePotatoProjectileEntity(World world, PlayerEntity player){
-    super(ModEntities.THROWABLE_POTATO, player, world, new ItemStack(ModItems.THROWABLE_POTATO), null);
+        super(ModEntities.THROWABLE_POTATO, player, world, new ItemStack(ModItems.THROWABLE_POTATO), null);
+        this.setPosition(
+                player.getX(),
+                player.getEyeY() - 0.1,
+                player.getZ()
+        );
+        this.setRotation(player.getYaw(), player.getPitch());
     }
 
     @Override
@@ -31,10 +38,10 @@ public class ThrowablePotatoProjectileEntity extends PersistentProjectileEntity 
     }
 
     public float getRenderingRotation(){
-        rotation += 0.5f;
+        /*rotation += 0.5f;
         if(rotation >= 360){
             rotation = 0;
-        }
+        }*/
         return rotation;
     }
 

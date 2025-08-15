@@ -10,9 +10,13 @@ import net.minecraft.util.Identifier;
 
 public class ModEntities{
     public static final EntityType<ThrowablePotatoProjectileEntity> THROWABLE_POTATO = Registry.register(Registries.ENTITY_TYPE,
-            Identifier.of(PotatoMod.MOD_ID, "tomahawk"),
+            Identifier.of(PotatoMod.MOD_ID, "throwable_potato"),
             EntityType.Builder.<ThrowablePotatoProjectileEntity>create(ThrowablePotatoProjectileEntity::new, SpawnGroup.MISC)
-                    .dimensions(0.5f, 1.15f).build());
+                    .dimensions(0.5f, 0.25f).build());
+    public static final EntityType<ThrowablePotatoProjectileEntity> THROWABLE_POISONOUS_POTATO = Registry.register(Registries.ENTITY_TYPE,
+            Identifier.of(PotatoMod.MOD_ID, "throwable_poisonous_potato"),
+            EntityType.Builder.<ThrowablePotatoProjectileEntity>create(com.tsenku.potatomod.entity.custom.ThrowablePotatoProjectileEntity::new, SpawnGroup.MISC)
+                    .dimensions(0.5f, 0.25f).build());
 
 
     public static void registerModEntities() {

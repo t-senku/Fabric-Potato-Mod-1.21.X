@@ -2,19 +2,23 @@ package com.tsenku.potatomod.entity.client;
 
 import com.tsenku.potatomod.PotatoMod;
 import com.tsenku.potatomod.entity.custom.ThrowablePotatoProjectileEntity;
+import net.minecraft.client.MinecraftClient;
+import net.minecraft.client.render.OverlayTexture;
 import net.minecraft.client.render.VertexConsumer;
 import net.minecraft.client.render.VertexConsumerProvider;
 import net.minecraft.client.render.entity.EntityRenderer;
 import net.minecraft.client.render.entity.EntityRendererFactory;
 import net.minecraft.client.render.item.ItemRenderer;
+import net.minecraft.client.render.model.json.ModelTransformationMode;
 import net.minecraft.client.util.math.MatrixStack;
-import net.minecraft.entity.Entity;
+import net.minecraft.item.ItemStack;
+import net.minecraft.item.Items;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.math.MathHelper;
 import net.minecraft.util.math.RotationAxis;
 
 public class ThrowablePotatoProjectileRenderer extends EntityRenderer<ThrowablePotatoProjectileEntity> {
-    private static final Identifier TEXTURE = Identifier.of(PotatoMod.MOD_ID, "textures/entity/throwable_potato/throwable_potato.png");
+    private static final Identifier TEXTURE = Identifier.of(PotatoMod.MOD_ID, "texture/entity/potatomod/throwable_potato");
     protected ThrowablePotatoProjectileModel model;
 
     public ThrowablePotatoProjectileRenderer(EntityRendererFactory.Context ctx) {
@@ -26,9 +30,19 @@ public class ThrowablePotatoProjectileRenderer extends EntityRenderer<ThrowableP
                        VertexConsumerProvider vertexConsumers, int light){
         matrices.push();
 
+        MinecraftClient.getInstance().getItemRenderer().renderItem(
+                new ItemStack(Items.POTATO), // or your custom item if retextured
+                ModelTransformationMode.GROUND, // or FIXED/other as desired
+                light,
+                OverlayTexture.DEFAULT_UV,
+                matrices,
+                vertexConsumers,
+                entity.getWorld(),
+                0 // seed
+        );
         if(!entity.isGrounded()){
-            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(MathHelper.lerp(tickDelta, entity.prevYaw, entity.getYaw())));
-            matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(entity.getRenderingRotation()*5f));
+            matrices.multiply(RotationAxis.POSITIVE_Y.rotationDegrees(MathHelper.lerp(tickDelta, 0, entity.getYaw())));
+            //matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(MathHelper.lerp(tickDelta, entity.prevPitch, entity.getPitch())));
             matrices.translate(0, -1f, 0);
         }
         else{
@@ -36,8 +50,10 @@ public class ThrowablePotatoProjectileRenderer extends EntityRenderer<ThrowableP
             matrices.multiply(RotationAxis.POSITIVE_X.rotationDegrees(entity.groundedOffset.getX()));
             matrices.translate(0, -1f, 0);
         }
-
         VertexConsumer vertexConsumer = ItemRenderer.getDirectItemGlintConsumer(vertexConsumers, this.model.getLayer(TEXTURE), false, false);
+        this.model.render(matrices, vertexConsumer, light, OverlayTexture.DEFAULT_UV);
+        matrices.pop();
+        super.render(entity, yaw, tickDelta, matrices, vertexConsumers, light);
     }
 
     @Override

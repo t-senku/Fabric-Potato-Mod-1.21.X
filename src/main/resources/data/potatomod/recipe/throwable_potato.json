@@ -3,10 +3,11 @@
   "category": "building",
   "ingredients": [
     {
-      "item": ""
+      "item": "minecraft:poisonous_potato"
     }
   ],
   "result": {
-    "item": "potatomod:throwable_potato"
+    "count": 1,
+    "id": "potatomod:throwable_poisonous_potato"
   }
 }

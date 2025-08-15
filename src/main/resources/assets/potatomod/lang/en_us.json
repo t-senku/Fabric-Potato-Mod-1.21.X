@@ -2,8 +2,7 @@
   "item.potatomod.throwable_potato": "Throwable Potato",
   "item.potatomod.potato_soup": "Potato Soup",
 
-  //"block.potatomod.potato_sack": "Sack of Potatoes",
-  //"block.potatomod.potato_blokc": "Block of Potatoes"
+  "itemgroup.potatomod.patata": "patata",
 
   "entity.potatomod.throwable_potato": "Throwable Potato"
 }

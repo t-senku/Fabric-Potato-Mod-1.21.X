@@ -1,6 +1,7 @@
 package com.tsenku.potatomod;
 
 import com.tsenku.potatomod.entity.ModEntities;
+import com.tsenku.potatomod.entity.client.ThrowablePoisonousPotatoProjectileModel;
 import com.tsenku.potatomod.entity.client.ThrowablePotatoProjectileModel;
 import com.tsenku.potatomod.entity.client.ThrowablePotatoProjectileRenderer;
 import net.fabricmc.api.ClientModInitializer;
@@ -13,5 +14,9 @@ public class PotatoModClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ThrowablePotatoProjectileModel.THROWABLE_POTATO,
                 ThrowablePotatoProjectileModel::getTexturedModelData);
         EntityRendererRegistry.register(ModEntities.THROWABLE_POTATO, ThrowablePotatoProjectileRenderer::new);
+
+        EntityModelLayerRegistry.registerModelLayer(ThrowablePoisonousPotatoProjectileModel.THROWABLE_POISONOUS_POTATO,
+                ThrowablePotatoProjectileModel::getTexturedModelData);
+        EntityRendererRegistry.register(ModEntities.THROWABLE_POISONOUS_POTATO, ThrowablePotatoProjectileRenderer::new);
     }
 }
